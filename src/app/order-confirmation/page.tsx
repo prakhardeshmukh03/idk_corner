@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, Package, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
-import { formatPrice } from '@/lib/utils';
+import { CheckCircle2, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
 import { Suspense } from 'react';
 
 function OrderConfirmationContent() {

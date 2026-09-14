@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { User, Package, MapPin, Heart, LogOut, ArrowRight, ShieldCheck } from 'lucide-react';
+import { User, Package, MapPin, Heart, LogOut } from 'lucide-react';
 
 export default function AccountPage() {
   const [activeTab, setActiveTab] = useState<'profile' | 'orders' | 'addresses'>('orders');

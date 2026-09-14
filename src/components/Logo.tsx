@@ -16,7 +16,6 @@ export default function Logo({
   className = '',
   size = 40,
 }: LogoProps) {
-  const isDark = theme === 'dark';
 
   const iconSize = size;
   const fontSize = size * 0.7;
