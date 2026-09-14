@@ -1,0 +1,8 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ProductCard from '@/components/ProductCard';
+import { collections } from '@/lib/brand';
+import { neonProducts } from '@/lib/catalog';
+export function generateStaticParams() { return collections.map((collection) => ({ slug: collection.slug })); }
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata { const collection = collections.find((item) => item.slug === params.slug); return { title: collection?.name ?? 'Collections', description: collection?.description }; }
+export default function CollectionPage({ params }: { params: { slug: string } }) { const collection = collections.find((item) => item.slug === params.slug); const products = neonProducts.filter((product) => product.category === params.slug || (params.slug === 'custom' && product.customizable)); return <div className="min-h-screen bg-[#090a10] pb-16 pt-32"><div className="container-custom"><p className="eyebrow">IDK collection</p><h1 className="section-title">{collection?.name ?? 'Neon signs'}</h1><p className="mt-3 max-w-xl text-white/55">{collection?.description ?? 'Original neon pieces designed for expressive spaces.'}</p><div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">{products.length ? products.map((product) => <ProductCard key={product.id} product={product} />) : <div className="col-span-full rounded-xl border border-white/10 p-10 text-center text-white/55">This collection is being curated. <Link className="text-brand-pink" href="/custom-neon">Create a custom sign</Link>.</div>}</div></div></div>; }
