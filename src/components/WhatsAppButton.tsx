@@ -4,8 +4,7 @@ import { MessageCircle } from 'lucide-react';
 import { brand } from '@/lib/brand';
 
 export default function WhatsAppButton() {
-  const whatsappUrl = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(brand.whatsappMessage)}`;
-
+  const whatsappUrl = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent("Hi! I’m interested in your neon signs.")}`;
   return (
     <a
       href={whatsappUrl}

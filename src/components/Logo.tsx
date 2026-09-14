@@ -12,7 +12,6 @@ interface LogoProps {
  */
 export default function Logo({
   variant = 'full',
-  theme = 'dark',
   className = '',
   size = 40,
 }: LogoProps) {
